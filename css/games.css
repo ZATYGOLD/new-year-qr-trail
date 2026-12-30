@@ -1,0 +1,69 @@
+/* One section per mini game. */
+/* Firework Pop */
+.launch { position: relative; height: clamp(300px, 52vw, 400px); border-radius: 22px; overflow: hidden;
+  background: radial-gradient(80% 60% at 50% 100%, rgba(255, 79, 154, 0.18), transparent 70%), rgba(0, 0, 0, 0.18); display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; padding: 12px; gap: 10px; }
+.rocket { display: grid; justify-items: center; gap: 6px; animation: rise 0.9s cubic-bezier(.2, .9, .3, 1) both; }
+.rocket .label { background: var(--tile); color: var(--ink); border-radius: 18px; padding: 12px 10px; font-weight: 700; font-size: clamp(1rem, 3vw, 1.4rem);
+  line-height: 1.2; box-shadow: 0 6px 0 var(--tileEdge); width: 100%; animation: bob 2.6s ease-in-out infinite; animation-delay: inherit; }
+.rocket .body { width: 26px; height: 46px; border-radius: 13px 13px 6px 6px; background: linear-gradient(90deg, #FF7DB6, var(--pink)); position: relative; }
+.rocket .body::after { content: ""; position: absolute; left: 6px; right: 6px; top: 100%; height: 34px; border-radius: 0 0 50% 50%;
+  background: linear-gradient(180deg, var(--gold), rgba(255, 120, 0, 0)); animation: flame 0.25s ease-in-out infinite alternate; }
+.rocket.wrong .label { background: #FFE0EE; animation: shake 0.4s; }
+.rocket.popped { visibility: hidden; }
+
+/* Quick Yes/No */
+.timer { height: 14px; border-radius: 7px; background: rgba(255, 255, 255, 0.12); overflow: hidden; margin-bottom: 14px; }
+.timer i { display: block; height: 100%; width: 100%; border-radius: 7px; background: linear-gradient(90deg, var(--teal), var(--gold), var(--pink)); transform-origin: left; }
+.yn { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.yn .btn { font-size: clamp(1.6rem, 5vw, 2.4rem); padding: 20px; }
+
+/* Picture Match */
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; perspective: 900px; }
+.card { position: relative; aspect-ratio: 3 / 4; }
+.card .in { position: absolute; inset: 0; transition: transform 0.45s cubic-bezier(.3, 1.3, .5, 1); transform-style: preserve-3d; }
+.card.open .in { transform: rotateY(180deg); }
+.card .face { position: absolute; inset: 0; border-radius: 18px; display: grid; place-items: center; -webkit-backface-visibility: hidden; backface-visibility: hidden; padding: 10px; }
+.card .back { background: repeating-linear-gradient(45deg, #5B47E0 0 12px, #4A38C9 12px 24px); box-shadow: 0 6px 0 #2E2391; border: 3px solid rgba(255, 255, 255, 0.25); }
+.card .back::after { content: "★"; color: var(--gold); font-size: 2.4rem; }
+.card .front { background: var(--tile); color: var(--ink); transform: rotateY(180deg); box-shadow: 0 6px 0 var(--tileEdge); font-weight: 700; font-size: clamp(1rem, 2.9vw, 1.35rem); text-align: center; }
+.card .front .pic { width: 80%; aspect-ratio: 1; }
+.card.done .front { background: #D7FBF4; box-shadow: 0 6px 0 var(--teal), 0 0 22px rgba(45, 212, 191, 0.55); }
+
+/* Jumbled Sentence */
+.answer, .tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; min-height: 88px; padding: 14px; border-radius: 20px; }
+.answer { border: 3px dashed rgba(255, 200, 61, 0.6); background: rgba(255, 200, 61, 0.06); margin-bottom: 14px; }
+.word-tile { background: var(--tile); color: var(--ink); border-radius: 16px; padding: 12px 18px; font-weight: 700; font-size: clamp(1.3rem, 4vw, 1.9rem);
+  box-shadow: 0 6px 0 var(--tileEdge); animation: pop 0.25s; }
+.word-tile:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--tileEdge); }
+.word-tile.ok { background: #D7FBF4; box-shadow: 0 6px 0 var(--teal); }
+.word-tile.bad { background: #FFE0EE; box-shadow: 0 6px 0 var(--pink); animation: shake 0.4s; }
+.row-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+
+/* Say It */
+.mic { position: relative; width: 150px; height: 150px; border-radius: 50%; margin: 8px auto 4px; display: grid; place-items: center;
+  background: linear-gradient(180deg, #FF7DB6, var(--pink)); box-shadow: 0 8px 0 var(--pinkDeep), 0 16px 30px rgba(0, 0, 0, 0.35); }
+.mic svg { width: 64px; height: 64px; }
+.mic:active { transform: translateY(5px); box-shadow: 0 3px 0 var(--pinkDeep); }
+.mic.on::before, .mic.on::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 4px solid var(--pink); animation: ring 1.4s ease-out infinite; }
+.mic.on::after { animation-delay: 0.7s; }
+.mic-label { text-align: center; font-family: var(--display); font-weight: 700; font-size: 1.4rem; }
+.heard { text-align: center; color: var(--muted); font-size: 1.15rem; min-height: 1.5em; margin-top: 6px; }
+.hold { position: relative; overflow: hidden; }
+.hold i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(45, 212, 191, 0.5); }
+
+/* Spell It */
+.letters { display: flex; justify-content: center; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+.letters span { width: clamp(50px, 11vw, 72px); height: clamp(62px, 13vw, 86px); border-radius: 14px; display: grid; place-items: center;
+  font-family: var(--read); font-weight: 700; font-size: clamp(2rem, 6.5vw, 2.9rem); background: var(--tile); color: var(--ink); box-shadow: 0 5px 0 var(--tileEdge); }
+.letters span.blank { background: rgba(255, 255, 255, 0.08); color: transparent; box-shadow: inset 0 0 0 3px var(--gold); }
+.letters span.next { box-shadow: inset 0 0 0 4px var(--pink); animation: pulse 1s infinite; }
+.letters span.fill { animation: flipIn 0.5s both; }
+.bubbles { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.bubble { width: clamp(64px, 14vw, 84px); height: clamp(64px, 14vw, 84px); border-radius: 50%; font-weight: 700; font-size: clamp(1.8rem, 5vw, 2.4rem);
+  background: radial-gradient(circle at 35% 30%, #fff, #DCE1FF 60%, #B9C0F5); color: var(--ink); box-shadow: 0 6px 0 #8C94D6; animation: float 3s ease-in-out infinite; }
+.bubble:nth-child(2n) { animation-delay: -1s; } .bubble:nth-child(3n) { animation-delay: -2s; }
+.bubble.bad { animation: shake 0.4s; background: #FFE0EE; } .bubble.gone { visibility: hidden; }
+
+@media (max-width: 600px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

@@ -1,0 +1,92 @@
+/* Word board, station, prize, picker and teacher page. */
+/* my word board */
+.board { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: clamp(4px, 1.2vw, 10px); }
+.slot { position: relative; aspect-ratio: 3 / 4; border-radius: 14px; display: grid; place-items: center; font-family: var(--display); font-weight: 700;
+  font-size: clamp(1.3rem, 5vw, 2.4rem); color: rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.06); border: 2px dashed var(--edge); }
+.slot small { position: absolute; bottom: -1.35em; left: 0; right: 0; text-align: center; font-size: 0.8rem; color: var(--muted); font-family: var(--read); }
+.slot.got { color: var(--ink); background: linear-gradient(180deg, #FFE7A3, var(--gold)); border: 0; box-shadow: 0 5px 0 var(--goldDeep); }
+.slot.here { border: 3px solid var(--pink); color: var(--pink); }
+.slot.new { animation: flipIn 0.7s cubic-bezier(.2, 1.4, .4, 1) both; }
+.board-wrap { padding-bottom: 26px; }
+.board-title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.board-title h2 { font-size: clamp(1.2rem, 3.4vw, 1.6rem); color: var(--gold); }
+.count { font-family: var(--display); font-weight: 700; color: var(--muted); }
+
+/* station hero and dialogue */
+.hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; }
+.orb { position: relative; width: clamp(110px, 24vw, 170px); aspect-ratio: 1; border-radius: 50%; padding: 18%;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 200, 61, 0.35), rgba(255, 200, 61, 0.04) 70%); }
+.orb::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 3px dashed rgba(255, 200, 61, 0.45); }
+.hero .word { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 7.5vw, 4rem); line-height: 1.02; }
+.hero .zh { font-size: clamp(1.1rem, 3vw, 1.5rem); margin-top: 6px; }
+.lines { display: grid; gap: 12px; }
+.say { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; border-radius: 24px; padding: 12px 14px; }
+.say.a { background: linear-gradient(135deg, rgba(139, 124, 255, 0.35), rgba(139, 124, 255, 0.12)); border: 1px solid rgba(139, 124, 255, 0.6); }
+.say.b { background: linear-gradient(135deg, rgba(255, 200, 61, 0.28), rgba(255, 200, 61, 0.08)); border: 1px solid rgba(255, 200, 61, 0.55); }
+.who { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 1.5rem; }
+.a .who { background: var(--violet); } .b .who { background: var(--gold); color: var(--ink); }
+.en { font-family: var(--read); font-weight: 700; font-size: clamp(1.3rem, 4vw, 2rem); line-height: 1.2; }
+.en b { color: var(--gold); }
+.say .zh { font-size: clamp(0.95rem, 2.4vw, 1.15rem); }
+
+/* listen buttons with a sound wave while speaking */
+.spk { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, #FF7DB6, var(--pink));
+  box-shadow: 0 5px 0 var(--pinkDeep); transition: transform 0.08s; }
+.spk:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--pinkDeep); }
+.spk svg { width: 30px; height: 30px; }
+.wave { display: none; gap: 3px; align-items: center; height: 26px; }
+.wave i { width: 4px; height: 8px; border-radius: 2px; background: #fff; }
+.speaking .wave { display: flex; } .speaking .say-ico { display: none; }
+.listen-big { margin: 0 auto 16px; }
+
+/* prize overlay */
+.overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(6, 8, 28, 0.78);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: fade 0.3s both; }
+.prize { width: min(560px, 100%); text-align: center; display: grid; gap: 12px; justify-items: center; padding: 26px 20px; }
+.prize .got { font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 6vw, 2.6rem); color: var(--gold); }
+.flip { width: clamp(150px, 36vw, 210px); aspect-ratio: 3 / 4; perspective: 800px; }
+.flip .in { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: turn 0.9s 0.35s cubic-bezier(.3, 1.4, .5, 1) both; }
+.flip .face { position: absolute; inset: 0; border-radius: 26px; display: grid; place-items: center; font-family: var(--display); font-weight: 700;
+  font-size: clamp(5.5rem, 18vw, 8.5rem); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.flip .q { background: repeating-linear-gradient(45deg, #5B47E0 0 14px, #4A38C9 14px 28px); color: rgba(255, 255, 255, 0.6); }
+.flip .l { background: linear-gradient(180deg, #FFE7A3, var(--gold)); color: var(--ink); transform: rotateY(180deg); box-shadow: 0 10px 0 var(--goldDeep), 0 0 60px rgba(255, 200, 61, 0.6); }
+.prize .write { font-weight: 700; font-size: clamp(1.3rem, 4vw, 1.8rem); }
+.prize .write b { color: var(--gold); font-size: 1.3em; }
+.final-word { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.final-word span { min-width: clamp(38px, 9vw, 60px); height: clamp(52px, 12vw, 78px); border-radius: 12px; display: grid; place-items: center; font-family: var(--display);
+  font-weight: 700; font-size: clamp(1.8rem, 6vw, 3rem); background: linear-gradient(180deg, #FFE7A3, var(--gold)); color: var(--ink); box-shadow: 0 5px 0 var(--goldDeep);
+  animation: flipIn 0.6s both; }
+.final-word span.sp { background: none; box-shadow: none; min-width: 14px; }
+
+/* number picker */
+.picker h1 { font-size: clamp(1.8rem, 6vw, 2.8rem); text-align: center; }
+.picker .zh { text-align: center; font-size: 1.2rem; margin: 4px 0 18px; }
+.nums { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.nums .tile { min-height: 74px; font-family: var(--display); font-size: clamp(1.7rem, 5.5vw, 2.4rem); animation: pop 0.4s both; }
+.home-hero { text-align: center; display: grid; gap: 12px; justify-items: center; padding: 26px 18px; }
+.home-hero .pic-big { width: min(170px, 40vw); animation: float 3.5s ease-in-out infinite; }
+.home-hero h1 { font-size: clamp(1.8rem, 6vw, 2.8rem); }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.step { text-align: center; border-radius: 18px; padding: 12px 8px; background: rgba(255, 255, 255, 0.05); border: 1px dashed var(--edge); font-weight: 700; font-size: clamp(0.95rem, 2.5vw, 1.15rem); }
+.step b { display: grid; place-items: center; width: 34px; height: 34px; margin: 0 auto 6px; border-radius: 50%; background: var(--violet); font-family: var(--display); }
+.step .zh { display: block; font-size: 0.85rem; }
+
+/* teacher page */
+.menu { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.menu a { display: grid; justify-items: center; gap: 2px; padding: 14px 8px; border-radius: 18px; background: var(--glass); border: 1px solid var(--edge); color: var(--text); text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 1.25rem; }
+.menu a .zh { font-size: 0.85rem; font-family: var(--read); }
+.voices { display: grid; gap: 8px; max-height: 420px; overflow: auto; }
+.voice { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.05); }
+.voice.on { background: rgba(45, 212, 191, 0.18); box-shadow: inset 0 0 0 2px var(--teal); }
+.voice small { color: var(--muted); }
+.voice .tag { font-size: 0.75rem; font-weight: 700; color: var(--ink); background: var(--gold); border-radius: 6px; padding: 1px 6px; margin-left: 6px; }
+.mini { padding: 8px 14px; border-radius: 12px; font-weight: 700; background: var(--glass); box-shadow: inset 0 0 0 2px var(--edge); }
+.mini.on { background: var(--teal); color: #053B35; box-shadow: none; }
+.keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; font-family: var(--display); font-size: 1.1rem; }
+.keys b { color: var(--gold); display: inline-block; min-width: 2.2em; }
+
+@media (max-width: 600px) {
+  .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .nums { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
